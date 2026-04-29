@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[PROJECT_NAME] | Intentional Visual Production</title>
+    <meta name="description" content="A lean collective building high-fidelity visual experiences.">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --fg: #e5e5e5;
+            --accent: #ffffff;
+            --muted: #666666;
+            --border: #222222;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .text-reveal {
+            overflow: hidden;
+            display: block;
+        }
+
+        .text-reveal span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: reveal 1.2s var(--ease) forwards;
+        }
+
+        @keyframes reveal {
+            to { transform: translateY(0); }
+        }
+
+        /* --- Layout --- */
+        main {
+            padding: clamp(2rem, 8vw, 6rem);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 15vh;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 10vw, 8rem);
+            max-width: 1200px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-top: 10vh;
+        }
+
+        .meta-item {
+            grid-column: span 12;
+        }
+
+        @media (min-width: 768px) {
+            .meta-item:nth-child(1) { grid-column: 1 / span 4; }
+            .meta-item:nth-child(2) { grid-column: 6 / span 6; }
+        }
+
+        /* --- Content Sections --- */
+        section {
+            padding: 15vh 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .manifesto {
+            font-size: clamp(1.25rem, 3vw, 2.5rem);
+            line-height: 1.3;
+            max-width: 900px;
+        }
+
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .standard-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .standard-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 280px;
+        }
+
+        /* --- Interaction --- */
+        .cta-container {
+            text-align: center;
+            padding: 20vh 0;
+        }
+
+        .cta-link {
+            font-size: clamp(2rem, 6vw, 5rem);
+            color: var(--accent);
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            transition: opacity 0.3s ease;
+        }
+
+        .cta-link:hover {
+            opacity: 0.7;
+        }
+
+        .cta-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s var(--ease);
+        }
+
+        .cta-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s var(--ease);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 4rem 0;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* --- Noise Overlay --- */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+
+    <main>
+        <header>
+            <nav class="nav">
+                <span>[COMPANY_NAME]</span>
+                <span>In Production / 2026</span>
+            </nav>
+
+            <h1 class="hero-title">
+                <span class="text-reveal"><span>Constructing the</span></span>
+                <span class="text-reveal" style="animation-delay: 0.1s"><span>new visual standard.</span></span>
+            </h1>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <p style="color: var(--muted)">Objective</p>
+                    <p>Building [PROJECT_NAME]. A hybrid experiment in narrative depth and technical precision.</p>
+                </div>
+                <div class="meta-item">
+                    <p>We are a small, high-output team focused on radical efficiency. We don't scale headcount; we scale impact through unconventional workflows and emerging tooling.</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="scroll-reveal">
+            <span class="section-label">The Project</span>
+            <p class="manifesto">
+                We are moving away from bloated pipelines. [PROJECT_NAME] is a technical-creative hybrid that prioritizes the artifact over the process. We operate in the space between traditional cinema and real-time generation.
+            </p>
+        </section>
+
+        <section class="scroll-reveal">
+            <span class="section-label">Collaborators</span>
+            <div class="standards-grid">
+                <div class="standard-card">
+                    <h3>High Signal</h3>
+                    <p>We look for individuals who can bridge the gap between technical execution and aesthetic intuition.</p>
+                </div>
+                <div class="standard-card">
+                    <h3>Autonomy</h3>
+                    <p>No management layers. We expect you to define your own path toward the objective.</p>
+                </div>
+                <div class="standard-card">
+                    <h3>Unconventional</h3>
+                    <p>Preference for those who have built their own tools or bypassed traditional industry gatekeepers.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-container scroll-reveal">
+            <span class="section-label">Inquiry</span>
+            <p style="margin-bottom: 2rem; color: var(--muted);">We are currently screening for technical artists, developers, and visual strategists.</p>
+            <a href="mailto:[EMAIL_ADDRESS]" class="cta-link">join@thestudio.com</a>
+        </section>
+
+        <footer>
+            <span>© 2026 [COMPANY_NAME]</span>
+            <span>Limited Engagement</span>
+        </footer>
+    </main>
+
+    <script>
+        // Simple Intersection Observer for scroll reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mouse parallax effect for subtle depth
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.hero-title').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    </script>
+</body>
+</html>
